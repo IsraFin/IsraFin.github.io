@@ -206,6 +206,13 @@ a{color:inherit;}
 .screen.active{display:block;}
 @keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
 @media (prefers-reduced-motion: reduce){ .screen{animation:none;} }
+/* Accessibility helpers */
+.sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.a11y-h:focus{ outline:none; }
+/* People who ask their device for less motion get (almost) no animation anywhere */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
 
 /* ===== Login ===== */
 .login-wrap{ padding:26px 22px 10px; text-align:center; }
@@ -821,7 +828,10 @@ a{color:inherit;}
 .stat-num{ font-family:var(--font-display); font-weight:800; font-size:20px; color:var(--emerald-deep); }
 .stat-lbl{ font-size:10.5px; color:var(--ink-soft); margin-top:2px; line-height:1.3; }
 .badge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:14px 20px 24px; }
-.badge-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 12px; text-align:center; box-shadow: var(--shadow-sm); opacity:0.45; }
+.badge-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 12px; text-align:center; box-shadow: var(--shadow-sm); }
+.badge-card:not(.earned){ background:#F3F5F3; box-shadow:none; }
+.badge-card:not(.earned) .badge-emoji{ opacity:.4; filter:grayscale(1); }
+.badge-card:not(.earned) .badge-name, .badge-card:not(.earned) .badge-desc{ color:#5A635E; }
 .badge-card.earned{ opacity:1; border-color: var(--gold); background: linear-gradient(160deg, #FFF9EE, var(--paper)); }
 .badge-emoji{ font-size:28px; margin-bottom:6px; }
 .badge-name{ font-size:12px; font-weight:700; line-height:1.3; }
@@ -5456,7 +5466,9 @@ function showToast(text, emoji, position){
   const el = document.createElement('div');
   el.className = position==='top' ? 'badge-toast' : 'xp-toast';
   el.innerHTML = `<span style="font-size:18px;">${emoji||'🏅'}</span><span>${text}</span>`;
+  el.setAttribute('aria-hidden','true');
   document.body.appendChild(el);
+  a11yAnnounce(text);
   requestAnimationFrame(()=> el.classList.add('show'));
   setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 300); }, 2800);
 }
@@ -6107,8 +6119,8 @@ function renderConfirmModal(){
   if(!state.confirmModal) return '';
   return `
   <div class="modal-overlay" id="confirmModalOverlay">
-    <div class="modal-card">
-      <div class="modal-message">${state.confirmModal.message}</div>
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-describedby="confirmModalMsg">
+      <div class="modal-message" id="confirmModalMsg">${state.confirmModal.message}</div>
       <div class="modal-actions">
         <button class="btn-ghost" id="confirmModalCancel">${t('modalCancel')}</button>
         <button class="btn-primary${state.confirmModal.danger?' btn-danger':''}" id="confirmModalOk">${state.confirmModal.okLabel || t('modalConfirm')}</button>
@@ -7500,10 +7512,10 @@ function renderModesModal(){
   const title = state.lang==='he'?'מצבים':state.lang==='ar'?'الأوضاع':'Modes';
   return `
   <div class="ai-overlay" id="modesOverlay">
-    <div class="modes-panel">
+    <div class="modes-panel" role="dialog" aria-modal="true" aria-label="${title}">
       <div class="ai-header">
         <span class="ai-title">⚙️ ${title}</span>
-        <button class="ai-close" id="modesCloseBtn">&times;</button>
+        <button class="ai-close" id="modesCloseBtn" aria-label="${t('closeLbl')}">&times;</button>
       </div>
       <div class="modes-body">
         <button class="quicklearn-toggle ${state.guidedMode?'active':''}" id="guidedModeToggle" style="margin-bottom:4px;">
@@ -7677,7 +7689,7 @@ function renderFaqPanel(){
     const isOpen = faqExpanded === i;
     const catLabel = FAQ_CATS[faq.cat]?.[state.lang] || faq.cat;
     return `<div class="faq-item ${isOpen?'open':''}" data-faq="${i}">
-      <div class="faq-q" data-faq="${i}">
+      <div class="faq-q" data-faq="${i}" role="button" tabindex="0" aria-expanded="${isOpen}">
         <span class="faq-cat-tag">${catLabel}</span>
         <span class="faq-q-text">${faq.q[state.lang]}</span>
         <span class="faq-arrow">${isOpen?'▲':'▼'}</span>
@@ -7687,10 +7699,10 @@ function renderFaqPanel(){
   }).join('');
   return `
   <div class="ai-overlay" id="faqOverlay">
-    <div class="ai-panel">
+    <div class="ai-panel" role="dialog" aria-modal="true" aria-label="${title}">
       <div class="ai-header">
         <span class="ai-title">❓ ${title}</span>
-        <button class="ai-close" id="faqCloseBtn">&times;</button>
+        <button class="ai-close" id="faqCloseBtn" aria-label="${t('closeLbl')}">&times;</button>
       </div>
       <div class="ai-messages" id="faqList">${items}</div>
     </div>
@@ -7899,19 +7911,19 @@ function renderCalcCompound(){
     <div class="calc-card">
       <div class="calc-field">
         <div class="calc-field-row"><span class="calc-field-label">${t('compoundStartLbl')}</span><span class="calc-field-value">₪${c.start.toLocaleString()}</span></div>
-        <input type="range" class="calc-slider" id="calcStart" min="0" max="20000" step="100" value="${c.start}">
+        <input type="range" class="calc-slider" id="calcStart" aria-label="${t('compoundStartLbl')}" min="0" max="20000" step="100" value="${c.start}">
       </div>
       <div class="calc-field">
         <div class="calc-field-row"><span class="calc-field-label">${t('compoundMonthlyLbl')}</span><span class="calc-field-value">₪${c.monthly.toLocaleString()}</span></div>
-        <input type="range" class="calc-slider" id="calcMonthly" min="0" max="2000" step="50" value="${c.monthly}">
+        <input type="range" class="calc-slider" id="calcMonthly" aria-label="${t('compoundMonthlyLbl')}" min="0" max="2000" step="50" value="${c.monthly}">
       </div>
       <div class="calc-field">
         <div class="calc-field-row"><span class="calc-field-label">${t('compoundRateLbl')}</span><span class="calc-field-value">${c.rate}%</span></div>
-        <input type="range" class="calc-slider" id="calcRate" min="0" max="15" step="0.5" value="${c.rate}">
+        <input type="range" class="calc-slider" id="calcRate" aria-label="${t('compoundRateLbl')}" min="0" max="15" step="0.5" value="${c.rate}">
       </div>
       <div class="calc-field">
         <div class="calc-field-row"><span class="calc-field-label">${t('compoundYearsLbl')}</span><span class="calc-field-value">${c.years}</span></div>
-        <input type="range" class="calc-slider" id="calcYears" min="1" max="30" step="1" value="${c.years}">
+        <input type="range" class="calc-slider" id="calcYears" aria-label="${t('compoundYearsLbl')}" min="1" max="30" step="1" value="${c.years}">
       </div>
       <div class="calc-chart-wrap">${chart}</div>
       <div class="calc-results">
@@ -7965,7 +7977,7 @@ function renderCalcPaycheck(){
     <div class="calc-card">
       <div class="calc-field">
         <div class="calc-field-row"><span class="calc-field-label">${t('paycheckGrossLbl')}</span><span class="calc-field-value">₪${gross.toLocaleString()}</span></div>
-        <input type="range" class="calc-slider" id="calcGross" min="0" max="40000" step="100" value="${gross}">
+        <input type="range" class="calc-slider" id="calcGross" aria-label="${t('paycheckGrossLbl')}" min="0" max="40000" step="100" value="${gross}">
       </div>
       <div class="paycheck-bar">${bar}</div>
       <div class="paycheck-legend">${legend}</div>
@@ -8326,6 +8338,76 @@ function renderSimulator(){
 }
 
 // ===== Master render =====
+// ===== Accessibility layer =====
+// Works on top of the normal screens: headings, pop-up focus, Esc, and spoken announcements.
+const A11Y_T = {
+  en:{ correct:'correct answer', wrong:'your answer, wrong' },
+  he:{ correct:'התשובה הנכונה', wrong:'התשובה שלכם, שגויה' },
+  ar:{ correct:'الإجابة الصحيحة', wrong:'إجابتك، خاطئة' }
+};
+// Pop-ups: [overlay id, button that closes it, closes on Esc here?] (avatar, resume and voice help already handle Esc)
+const A11Y_MODALS = [['confirmModalOverlay','confirmModalCancel',1],['legalOverlay','legalCloseBtn',1],['faqOverlay','faqCloseBtn',1],['modesOverlay','modesCloseBtn',1],['avatarOverlay','avatarClose',0],['resumeOverlay','resumeClose',0],['vhOverlay','vhNo',0]];
+let _a11yScreen = null, _a11yModal = null, _a11yReturn = null, _a11yLastId = null, _a11yDuelKey = null;
+function a11yOpenModal(){
+  for(const [o, c, esc] of A11Y_MODALS){ const el = document.getElementById(o); if(el) return { el, id:o, closeId:c, esc }; }
+  return null;
+}
+function a11yAnnounce(text){
+  let live = document.getElementById('a11yLive');
+  if(!live){ live = document.createElement('div'); live.id = 'a11yLive'; live.className = 'sr-only'; live.setAttribute('aria-live','polite'); live.setAttribute('role','status'); document.body.appendChild(live); }
+  live.textContent = '';
+  setTimeout(() => { live.textContent = String(text || '').replace(/<[^>]*>/g,''); }, 60);
+}
+function a11yAfterRender(){
+  const main = document.getElementById('screenMain');
+  if(!main) return;
+  const T = A11Y_T[state.lang] || A11Y_T.en;
+  // 1. One top heading per screen: the visible title if there is one, otherwise a hidden one
+  let h = main.querySelector('.login-title, .goals-title, .lesson-title, .cat-title');
+  if(h){ h.setAttribute('role','heading'); h.setAttribute('aria-level','1'); }
+  else { h = document.createElement('h1'); h.className = 'sr-only'; h.textContent = 'IsraFin'; main.prepend(h); }
+  h.classList.add('a11y-h'); h.tabIndex = -1;
+  // 2. Say which answer is picked, and which is right/wrong after a duel round
+  main.querySelectorAll('.quiz-opt, .duel-opt').forEach(b => {
+    b.setAttribute('aria-pressed', (b.classList.contains('selected') || b.classList.contains('picked')) ? 'true' : 'false');
+    if(b.classList.contains('correct') || b.classList.contains('wrong')){
+      const sp = document.createElement('span'); sp.className = 'sr-only';
+      sp.textContent = ' (' + (b.classList.contains('correct') ? T.correct : T.wrong) + ')'; b.appendChild(sp);
+    }
+  });
+  const de = main.querySelector('.duel-explain strong');
+  if(de && typeof Duel !== 'undefined' && Duel.m){ const k = Duel.m.r; if(k !== _a11yDuelKey){ _a11yDuelKey = k; a11yAnnounce(de.textContent); } }
+  else if(!de) _a11yDuelKey = null;
+  // 3. Pop-ups: the page behind is switched off, focus moves into the pop-up and comes back after
+  const m = a11yOpenModal();
+  main.inert = !!m;
+  if(m){
+    if(_a11yModal !== m.id) _a11yReturn = _a11yLastId;
+    if(!m.el.contains(document.activeElement)){
+      const first = m.el.querySelector('button:not([disabled]), [href], input:not([type=hidden]), select, textarea, [tabindex="0"]');
+      if(first) first.focus({ preventScroll:true });
+    }
+  } else if(_a11yModal){
+    const back = _a11yReturn && document.getElementById(_a11yReturn);
+    if(back) back.focus({ preventScroll:true }); else h.focus({ preventScroll:true });
+  }
+  _a11yModal = m ? m.id : null;
+  // 4. New screen: move to its heading so screen readers say where you are
+  const key = state.screen + '|' + (state.activeCategory || '') + '|' + JSON.stringify(state.activeTopic || '');
+  if(key !== _a11yScreen){
+    if(_a11yScreen !== null && !m) h.focus({ preventScroll:true });
+    _a11yScreen = key;
+  }
+}
+// Remember what opened a pop-up, so focus can return there
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[id]'); _a11yLastId = el ? el.id : null; }, true);
+document.addEventListener('keydown', e => {
+  // Esc closes the open pop-up (the others have their own Esc handling)
+  if(e.key === 'Escape'){ const m = a11yOpenModal(); if(m && m.esc){ const c = document.getElementById(m.closeId); if(c){ e.preventDefault(); c.click(); } } return; }
+  // Enter/Space work on things that act like buttons but aren't <button>
+  if((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button' && e.target.tagName !== 'BUTTON'){ e.preventDefault(); e.target.click(); }
+});
+
 function render(){
   document.documentElement.setAttribute('lang', state.lang);
   document.documentElement.setAttribute('dir', dirFor(state.lang));
@@ -8344,8 +8426,9 @@ function render(){
   // Stop any active narration — the DOM rebuild would strip the word spans
   // and leave the engine speaking into nothing visible.
   if(typeof TTS !== 'undefined' && TTS.speaking) TTS.stop();
-  document.getElementById('app').innerHTML = html + renderConfirmModal() + renderFaqPanel() + renderLegalPanel() + renderVoiceHelp() + renderModesModal() + renderResumeModal() + renderAvatarPicker();
+  document.getElementById('app').innerHTML = '<main id="screenMain">' + html + '</main>' + renderConfirmModal() + renderFaqPanel() + renderLegalPanel() + renderVoiceHelp() + renderModesModal() + renderResumeModal() + renderAvatarPicker();
   attachEvents();
+  a11yAfterRender();
   if(typeof TTS !== 'undefined') TTS.updateButton();
   saveCurrentProfile();
 }
@@ -8839,13 +8922,14 @@ document.addEventListener('click', (e)=>{
     const faq = FAQ_DATA[ii];
     const catLabel = FAQ_CATS[faq.cat]?.[state.lang] || faq.cat;
     item.className = 'faq-item' + (isOpen?' open':'');
-    item.innerHTML = `<div class="faq-q" data-faq="${ii}">
+    item.innerHTML = `<div class="faq-q" data-faq="${ii}" role="button" tabindex="0" aria-expanded="${isOpen}">
       <span class="faq-cat-tag">${catLabel}</span>
       <span class="faq-q-text">${faq.q[state.lang]}</span>
       <span class="faq-arrow">${isOpen?'▲':'▼'}</span>
     </div>
     ${isOpen?`<div class="faq-a">${linkifyFaq(faq.a[state.lang], faq.q.en, state.lang)}</div>`:''}`;
   });
+  if(e.detail === 0){ const q = document.querySelector('.faq-q[data-faq="'+idx+'"]'); if(q) q.focus(); } // keyboard: keep focus on the question
 });
 
 // Speak button — delegated once; toggles TTS for the current lesson in the active language
@@ -8871,7 +8955,7 @@ render();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=88').catch(() => {
+    navigator.serviceWorker.register('sw.js?v=89').catch(() => {
       // Registration can fail if not served over https/localhost, or files aren't hosted alongside this one — app still works without it.
     });
   });
