@@ -485,6 +485,9 @@ a{color:inherit;}
 .legal-link{ background:none; border:none; padding:2px 0; font:inherit; font-weight:700; color:var(--emerald); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
 .login-legal{ max-width:420px; margin:14px auto 4px; padding:0 24px; text-align:center; font-size:12.5px; line-height:1.6; color:var(--ink-soft); }
 .login-legal .legal-link{ font-size:12.5px; }
+.grecaptcha-badge{ visibility:hidden !important; } /* replaced by the notice on the login screen */
+.recaptcha-note{ margin-top:6px; font-size:11px; }
+.recaptcha-note a{ color:inherit; }
 .login-note{ max-width:420px; margin:0 auto 12px; padding:10px 14px; border-radius:12px; background:#E7F4EC; color:#1F5F3F; font-size:14px; font-weight:600; text-align:center; }
 .account-delete{ width:100%; margin-top:10px; min-height:40px; background:none; border:none; color:#9B2C1F; font-family:var(--font-body); font-size:13.5px; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .btn-danger{ background:#B23A2B !important; border-color:#B23A2B !important; }
@@ -969,6 +972,7 @@ a{color:inherit;}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -4015,7 +4019,7 @@ const STR = {
     realLifeToggleLabel:'REAL LIFE', quickLearnLabel:'QUICK LEARN', homeSubRealLife:'Practical money skills for real life in Israel',
     guidedModeLabel:'GUIDED LEARNING', guidedModeDesc:'Learn step by step with quick checks along the way',
     guidedCheck:'Check', guidedContinue:'Continue', guidedCorrectHdr:'Correct!', guidedWrongHdr:'Not quite',
-    gErrProvider:'Google sign-in is switched off for this app. Turn on the Google provider in Firebase → Authentication → Sign-in method.', gErrDomain:'This website isn\'t on the app\'s allowed list. Add it in Firebase → Authentication → Settings → Authorized domains.', gErrNetwork:'No connection to Google. Check your internet and try again.', avatarLabel:'Avatar', gGuestNote:'Signing in as a guest only saves your progress on one device. Sign in with Google to save it on all devices.', gSignIn:'Continue with Google', gWhy:'Sign in to keep your progress on every device.', gSynced:'Synced with Google', gSignOut:'Sign out of Google', gProfiles:'Your profiles', gError:'Google sign-in didn\'t work. Please try again.', gNotEnabled:'Google sign-in isn\'t available yet.', gSyncTitle:'Sync across devices', gOr:'or', privacyLink:'Privacy Policy', termsLink:'Terms of Use', legalAgree:'By continuing, you agree to the {terms} and {privacy}.', deleteData:'Delete my data', deleteConfirm:'Delete all of {name}\'s progress, badges and settings from this device and the cloud? This can\'t be undone.', deleteConfirmGoogle:'If this profile is also saved on another device, delete it there too.', deleteBtn:'Delete', deleteDone:'Your data was deleted.', deleteOffline:'You need an internet connection to delete your data. Please try again when you\'re online.', deleteFailed:'Something went wrong, so nothing was deleted. Please try again, or email us.', deleteAuthLeft:'Your progress was deleted. To also remove your Google sign-in record, email us.', deleting:'Deleting…', legalClose:'Close',
+    gErrProvider:'Google sign-in is switched off for this app. Turn on the Google provider in Firebase → Authentication → Sign-in method.', gErrDomain:'This website isn\'t on the app\'s allowed list. Add it in Firebase → Authentication → Settings → Authorized domains.', gErrNetwork:'No connection to Google. Check your internet and try again.', avatarLabel:'Avatar', gGuestNote:'Signing in as a guest only saves your progress on one device. Sign in with Google to save it on all devices.', gSignIn:'Continue with Google', gWhy:'Sign in to keep your progress on every device.', gSynced:'Synced with Google', gSignOut:'Sign out of Google', gProfiles:'Your profiles', gError:'Google sign-in didn\'t work. Please try again.', gNotEnabled:'Google sign-in isn\'t available yet.', gSyncTitle:'Sync across devices', gOr:'or', privacyLink:'Privacy Policy', termsLink:'Terms of Use', recaptchaNote:'Protected by reCAPTCHA. Google\'s {p} and {t} apply.', gPrivacy:'Privacy Policy', gTerms:'Terms of Service', legalAgree:'By continuing, you agree to the {terms} and {privacy}.', deleteData:'Delete my data', deleteConfirm:'Delete all of {name}\'s progress, badges and settings from this device and the cloud? This can\'t be undone.', deleteConfirmGoogle:'If this profile is also saved on another device, delete it there too.', deleteBtn:'Delete', deleteDone:'Your data was deleted.', deleteOffline:'You need an internet connection to delete your data. Please try again when you\'re online.', deleteFailed:'Something went wrong, so nothing was deleted. Please try again, or email us.', deleteAuthLeft:'Your progress was deleted. To also remove your Google sign-in record, email us.', deleting:'Deleting…', legalClose:'Close',
     resumeLabel:'Continue where you left off', resumeStep:'Step {n} of {total}', resumeBtn:'Continue', resumeLater:'Not now', resumeClose:'Close',
     guidedConceptBadge:'Learn', guidedQuestionBadge:'Quick Check',
     guidedCompleteTitle:'Lesson Complete!', guidedCompleteSub:'You\'ve learned {topic}',
@@ -4117,7 +4121,7 @@ const STR = {
     realLifeToggleLabel:'חיים אמיתיים', quickLearnLabel:'למידה מהירה', homeSubRealLife:'מיומנויות כסף מעשיות לחיים האמיתיים בישראל',
     guidedModeLabel:'למידה מודרכת', guidedModeDesc:'למדו שלב-אחר-שלב עם בדיקות קצרות בדרך',
     guidedCheck:'בדיקה', guidedContinue:'המשך', guidedCorrectHdr:'נכון!', guidedWrongHdr:'לא ממש',
-    gErrProvider:'ההתחברות עם Google כבויה באפליקציה הזו. צריך להפעיל את ספק Google ב-Firebase ← Authentication ← Sign-in method.', gErrDomain:'האתר הזה לא ברשימת האתרים המורשים. צריך להוסיף אותו ב-Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'אין חיבור ל-Google. בדקו את האינטרנט ונסו שוב.', avatarLabel:'דמות', gGuestNote:'כניסה כאורח שומרת את ההתקדמות רק במכשיר אחד. התחברו עם Google כדי לשמור אותה בכל המכשירים.', gSignIn:'המשך עם Google', gWhy:'התחברו כדי לשמור את ההתקדמות בכל מכשיר.', gSynced:'מסונכרן עם Google', gSignOut:'התנתקות מ-Google', gProfiles:'הפרופילים שלכם', gError:'ההתחברות עם Google לא הצליחה. נסו שוב.', gNotEnabled:'ההתחברות עם Google עדיין לא זמינה.', gSyncTitle:'סנכרון בין מכשירים', gOr:'או', privacyLink:'מדיניות פרטיות', termsLink:'תנאי שימוש', legalAgree:'בהמשך, אתם מסכימים ל{terms} ול{privacy}.', deleteData:'מחיקת הנתונים שלי', deleteConfirm:'למחוק את כל ההתקדמות, התגים וההגדרות של {name} מהמכשיר הזה ומהענן? אי אפשר לבטל את זה.', deleteConfirmGoogle:'אם הפרופיל הזה שמור גם במכשיר אחר, מחקו אותו גם שם.', deleteBtn:'מחיקה', deleteDone:'הנתונים שלכם נמחקו.', deleteOffline:'צריך חיבור לאינטרנט כדי למחוק את הנתונים. נסו שוב כשתהיו מחוברים.', deleteFailed:'משהו השתבש, ולכן שום דבר לא נמחק. נסו שוב, או שלחו לנו אימייל.', deleteAuthLeft:'ההתקדמות שלכם נמחקה. כדי למחוק גם את רשומת ההתחברות עם Google, שלחו לנו אימייל.', deleting:'מוחקים…', legalClose:'סגירה',
+    gErrProvider:'ההתחברות עם Google כבויה באפליקציה הזו. צריך להפעיל את ספק Google ב-Firebase ← Authentication ← Sign-in method.', gErrDomain:'האתר הזה לא ברשימת האתרים המורשים. צריך להוסיף אותו ב-Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'אין חיבור ל-Google. בדקו את האינטרנט ונסו שוב.', avatarLabel:'דמות', gGuestNote:'כניסה כאורח שומרת את ההתקדמות רק במכשיר אחד. התחברו עם Google כדי לשמור אותה בכל המכשירים.', gSignIn:'המשך עם Google', gWhy:'התחברו כדי לשמור את ההתקדמות בכל מכשיר.', gSynced:'מסונכרן עם Google', gSignOut:'התנתקות מ-Google', gProfiles:'הפרופילים שלכם', gError:'ההתחברות עם Google לא הצליחה. נסו שוב.', gNotEnabled:'ההתחברות עם Google עדיין לא זמינה.', gSyncTitle:'סנכרון בין מכשירים', gOr:'או', privacyLink:'מדיניות פרטיות', termsLink:'תנאי שימוש', recaptchaNote:'האתר מוגן על ידי reCAPTCHA, ו{p} ו{t} של Google חלים עליו.', gPrivacy:'מדיניות הפרטיות', gTerms:'תנאי השימוש', legalAgree:'בהמשך, אתם מסכימים ל{terms} ול{privacy}.', deleteData:'מחיקת הנתונים שלי', deleteConfirm:'למחוק את כל ההתקדמות, התגים וההגדרות של {name} מהמכשיר הזה ומהענן? אי אפשר לבטל את זה.', deleteConfirmGoogle:'אם הפרופיל הזה שמור גם במכשיר אחר, מחקו אותו גם שם.', deleteBtn:'מחיקה', deleteDone:'הנתונים שלכם נמחקו.', deleteOffline:'צריך חיבור לאינטרנט כדי למחוק את הנתונים. נסו שוב כשתהיו מחוברים.', deleteFailed:'משהו השתבש, ולכן שום דבר לא נמחק. נסו שוב, או שלחו לנו אימייל.', deleteAuthLeft:'ההתקדמות שלכם נמחקה. כדי למחוק גם את רשומת ההתחברות עם Google, שלחו לנו אימייל.', deleting:'מוחקים…', legalClose:'סגירה',
     resumeLabel:'ממשיכים מאיפה שעצרתם', resumeStep:'שלב {n} מתוך {total}', resumeBtn:'המשך', resumeLater:'לא עכשיו', resumeClose:'סגירה',
     guidedConceptBadge:'ללמוד', guidedQuestionBadge:'בדיקה מהירה',
     guidedCompleteTitle:'השיעור הושלם!', guidedCompleteSub:'למדתם על {topic}',
@@ -4219,7 +4223,7 @@ const STR = {
     realLifeToggleLabel:'الحياة الواقعية', quickLearnLabel:'تعلّم سريع', homeSubRealLife:'مهارات مالية عملية للحياة الواقعية في إسرائيل',
     guidedModeLabel:'تعلّم موجّه', guidedModeDesc:'تعلّم خطوة بخطوة مع فحوصات سريعة أثناء الطريق',
     guidedCheck:'تحقق', guidedContinue:'متابعة', guidedCorrectHdr:'صحيح!', guidedWrongHdr:'ليس تماماً',
-    gErrProvider:'تسجيل الدخول باستخدام Google متوقف في هذا التطبيق. يجب تفعيل مزوّد Google في Firebase ← Authentication ← Sign-in method.', gErrDomain:'هذا الموقع ليس في قائمة المواقع المسموح بها. يجب إضافته في Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'لا يوجد اتصال بـ Google. تحقّق من الإنترنت وحاول مرة أخرى.', avatarLabel:'الصورة الرمزية', gGuestNote:'الدخول كضيف يحفظ تقدّمك على جهاز واحد فقط. سجّل الدخول باستخدام Google لحفظه على جميع الأجهزة.', gSignIn:'المتابعة باستخدام Google', gWhy:'سجّل الدخول للاحتفاظ بتقدّمك على كل جهاز.', gSynced:'متزامن مع Google', gSignOut:'تسجيل الخروج من Google', gProfiles:'ملفاتك الشخصية', gError:'لم ينجح تسجيل الدخول باستخدام Google. حاول مرة أخرى.', gNotEnabled:'تسجيل الدخول باستخدام Google غير متاح بعد.', gSyncTitle:'المزامنة بين الأجهزة', gOr:'أو', privacyLink:'سياسة الخصوصية', termsLink:'شروط الاستخدام', legalAgree:'بالمتابعة، أنت توافق على {terms} و{privacy}.', deleteData:'حذف بياناتي', deleteConfirm:'هل تريد حذف كل تقدّم {name} وشاراته وإعداداته من هذا الجهاز ومن السحابة؟ لا يمكن التراجع عن ذلك.', deleteConfirmGoogle:'إذا كان هذا الملف الشخصي محفوظاً على جهاز آخر أيضاً، احذفه هناك أيضاً.', deleteBtn:'حذف', deleteDone:'تم حذف بياناتك.', deleteOffline:'تحتاج إلى اتصال بالإنترنت لحذف بياناتك. حاول مرة أخرى عندما تكون متصلاً.', deleteFailed:'حدث خطأ، لذلك لم يُحذف أي شيء. حاول مرة أخرى، أو راسلنا.', deleteAuthLeft:'تم حذف تقدّمك. لحذف سجل تسجيل الدخول باستخدام Google أيضاً، راسلنا.', deleting:'جارٍ الحذف…', legalClose:'إغلاق',
+    gErrProvider:'تسجيل الدخول باستخدام Google متوقف في هذا التطبيق. يجب تفعيل مزوّد Google في Firebase ← Authentication ← Sign-in method.', gErrDomain:'هذا الموقع ليس في قائمة المواقع المسموح بها. يجب إضافته في Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'لا يوجد اتصال بـ Google. تحقّق من الإنترنت وحاول مرة أخرى.', avatarLabel:'الصورة الرمزية', gGuestNote:'الدخول كضيف يحفظ تقدّمك على جهاز واحد فقط. سجّل الدخول باستخدام Google لحفظه على جميع الأجهزة.', gSignIn:'المتابعة باستخدام Google', gWhy:'سجّل الدخول للاحتفاظ بتقدّمك على كل جهاز.', gSynced:'متزامن مع Google', gSignOut:'تسجيل الخروج من Google', gProfiles:'ملفاتك الشخصية', gError:'لم ينجح تسجيل الدخول باستخدام Google. حاول مرة أخرى.', gNotEnabled:'تسجيل الدخول باستخدام Google غير متاح بعد.', gSyncTitle:'المزامنة بين الأجهزة', gOr:'أو', privacyLink:'سياسة الخصوصية', termsLink:'شروط الاستخدام', recaptchaNote:'يحمي reCAPTCHA هذا الموقع، و{p} و{t} لدى Google سارية عليه.', gPrivacy:'سياسة الخصوصية', gTerms:'شروط الخدمة', legalAgree:'بالمتابعة، أنت توافق على {terms} و{privacy}.', deleteData:'حذف بياناتي', deleteConfirm:'هل تريد حذف كل تقدّم {name} وشاراته وإعداداته من هذا الجهاز ومن السحابة؟ لا يمكن التراجع عن ذلك.', deleteConfirmGoogle:'إذا كان هذا الملف الشخصي محفوظاً على جهاز آخر أيضاً، احذفه هناك أيضاً.', deleteBtn:'حذف', deleteDone:'تم حذف بياناتك.', deleteOffline:'تحتاج إلى اتصال بالإنترنت لحذف بياناتك. حاول مرة أخرى عندما تكون متصلاً.', deleteFailed:'حدث خطأ، لذلك لم يُحذف أي شيء. حاول مرة أخرى، أو راسلنا.', deleteAuthLeft:'تم حذف تقدّمك. لحذف سجل تسجيل الدخول باستخدام Google أيضاً، راسلنا.', deleting:'جارٍ الحذف…', legalClose:'إغلاق',
     resumeLabel:'تابع من حيث توقفت', resumeStep:'الخطوة {n} من {total}', resumeBtn:'متابعة', resumeLater:'ليس الآن', resumeClose:'إغلاق',
     guidedConceptBadge:'تعلّم', guidedQuestionBadge:'فحص سريع',
     guidedCompleteTitle:'اكتمل الدرس!', guidedCompleteSub:'تعلّمت عن {topic}',
@@ -4525,15 +4529,15 @@ QUIZDATA.exams = {"basics":{"en":[{"q":"Noa babysits for ₪150 a week and gets 
 
 // ===== Privacy policy & terms of use (shown in-app, all three languages) =====
 // Each document: title, "last updated" line, and [heading, paragraph] sections.
-const LEGAL_UPDATED = { en:'Last updated: 24 November 2026', he:'עודכן לאחרונה: 24 בנובמבר 2026', ar:'آخر تحديث: 24 نوفمبر 2026' };
+const LEGAL_UPDATED = { en:'Last updated: 6 December 2026', he:'עודכן לאחרונה: 6 בדצמבר 2026', ar:'آخر تحديث: 6 ديسمبر 2026' };
 const LEGAL = {
  privacy: {
   en: { title:'Privacy Policy', sections:[
    ['In short', 'IsraFin is a free app for learning about money. We only keep what the app needs to save your progress. No ads, no tracking, and we never sell your information.'],
    ['What we save', 'The name you type in (a nickname is fine, and we suggest one). The avatar you pick, or a small copy of a photo if you choose one from your gallery. Your learning progress: finished lessons, XP, badges, exam scores, your goal, your settings and language, and where you stopped in a lesson.'],
    ['If you sign in with Google', 'We also get your Google email address, your name on Google and an account ID, so your progress can follow you to other devices. We never see your Google password.'],
-   ['What we don\'t collect', 'No location, no contacts, no payment details, no ads or advertising IDs, and no analytics or tracking tools.'],
-   ['Where it is kept', 'On your device, and in Google Firebase, the service that stores and syncs your progress. Firebase may keep it on servers outside Israel. To run the service, Google may also process technical details like your IP address. Lessons that read aloud use your device\'s built-in voices.'],
+   ['What we don\'t collect', 'No location, no contacts, no payment details, no ads or advertising IDs, and no analytics or tracking tools. (The reCAPTCHA check below is only used to block bots.)'],
+   ['Where it is kept', 'On your device, and in Google Firebase, the service that stores and syncs your progress. Firebase may keep it on servers outside Israel. To run the service, Google may also process technical details like your IP address. To keep bots out, the app uses Google reCAPTCHA, which checks in the background that you\'re a real visitor using information about your device and browser. Lessons that read aloud use your device\'s built-in voices.'],
    ['Who can see it', 'Only you. Each account can only read and change its own data. The IsraFin team can reach the database to maintain the app, and Google runs the servers. We don\'t share your information with anyone else.'],
    ['Young people', 'IsraFin is made for young people, including people under 18. Please use a nickname rather than your full name. If you\'re under 18, check with a parent before signing in with Google. Parents can write to us to see or delete their child\'s data.'],
    ['Your choices', 'You can change your name and avatar at any time. "Delete my data" in the Account section erases a profile from your device and from the cloud. You can also email us to see, fix or delete your information.'],
@@ -4546,8 +4550,8 @@ const LEGAL = {
    ['בקצרה', 'IsraFin היא אפליקציה חינמית ללמידה על כסף. אנחנו שומרים רק את מה שהאפליקציה צריכה כדי לשמור את ההתקדמות שלכם. אין פרסומות, אין מעקב, ואנחנו אף פעם לא מוכרים את המידע שלכם.'],
    ['מה אנחנו שומרים', 'השם שאתם מקלידים (אפשר כינוי, ואנחנו ממליצים על כינוי). הדמות שבחרתם, או עותק קטן של תמונה אם בחרתם אחת מהגלריה. ההתקדמות שלכם: שיעורים שסיימתם, XP, תגים, ציוני מבחנים, המטרה שלכם, ההגדרות והשפה, והמקום שבו עצרתם בשיעור.'],
    ['אם מתחברים עם Google', 'נקבל גם את כתובת האימייל שלכם ב-Google, את השם שלכם ב-Google ומזהה חשבון, כדי שההתקדמות תעבור איתכם למכשירים אחרים. אנחנו אף פעם לא רואים את הסיסמה שלכם ב-Google.'],
-   ['מה אנחנו לא אוספים', 'לא מיקום, לא אנשי קשר, לא פרטי תשלום, לא פרסומות או מזהי פרסום, ולא כלי ניתוח או מעקב.'],
-   ['איפה המידע נשמר', 'במכשיר שלכם, וב-Google Firebase, השירות ששומר ומסנכרן את ההתקדמות. ייתכן ש-Firebase ישמור אותו בשרתים מחוץ לישראל. כדי להפעיל את השירות, Google עשויה לעבד גם פרטים טכניים כמו כתובת ה-IP. שיעורים שמוקראים בקול משתמשים בקולות המובנים של המכשיר שלכם.'],
+   ['מה אנחנו לא אוספים', 'לא מיקום, לא אנשי קשר, לא פרטי תשלום, לא פרסומות או מזהי פרסום, ולא כלי ניתוח או מעקב. (בדיקת ה-reCAPTCHA שמתוארת למטה משמשת רק לחסימת בוטים.)'],
+   ['איפה המידע נשמר', 'במכשיר שלכם, וב-Google Firebase, השירות ששומר ומסנכרן את ההתקדמות. ייתכן ש-Firebase ישמור אותו בשרתים מחוץ לישראל. כדי להפעיל את השירות, Google עשויה לעבד גם פרטים טכניים כמו כתובת ה-IP. כדי להרחיק בוטים, האפליקציה משתמשת ב-Google reCAPTCHA, שבודק ברקע שאתם מבקרים אמיתיים בעזרת מידע על המכשיר והדפדפן. שיעורים שמוקראים בקול משתמשים בקולות המובנים של המכשיר שלכם.'],
    ['מי יכול לראות אותו', 'רק אתם. כל חשבון יכול לקרוא ולשנות רק את המידע שלו. צוות IsraFin יכול לגשת למסד הנתונים כדי לתחזק את האפליקציה, ו-Google מפעילה את השרתים. אנחנו לא משתפים את המידע שלכם עם אף אחד אחר.'],
    ['צעירים', 'IsraFin נבנתה בשביל צעירים, כולל מתחת לגיל 18. עדיף להשתמש בכינוי ולא בשם המלא. אם אתם מתחת לגיל 18, דברו עם הורה לפני שמתחברים עם Google. הורים יכולים לכתוב לנו כדי לראות או למחוק את המידע של הילד שלהם.'],
    ['הבחירות שלכם', 'אפשר לשנות את השם והדמות בכל זמן. "מחיקת הנתונים שלי" באזור החשבון מוחקת פרופיל מהמכשיר ומהענן. אפשר גם לשלוח לנו אימייל כדי לראות, לתקן או למחוק את המידע שלכם.'],
@@ -4560,8 +4564,8 @@ const LEGAL = {
    ['باختصار', 'IsraFin تطبيق مجاني لتعلّم المال. نحتفظ فقط بما يحتاجه التطبيق لحفظ تقدّمك. لا إعلانات، لا تتبّع، ولا نبيع معلوماتك أبداً.'],
    ['ما الذي نحفظه', 'الاسم الذي تكتبه (يمكنك استخدام لقب، وننصحك بذلك). الصورة الرمزية التي تختارها، أو نسخة صغيرة من صورة إذا اخترت واحدة من معرض الصور. تقدّمك في التعلّم: الدروس التي أنهيتها، نقاط XP، الشارات، نتائج الامتحانات، هدفك، إعداداتك ولغتك، والمكان الذي توقفت عنده في الدرس.'],
    ['إذا سجّلت الدخول باستخدام Google', 'نحصل أيضاً على بريدك الإلكتروني في Google واسمك فيه ومعرّف الحساب، حتى ينتقل تقدّمك معك إلى أجهزة أخرى. لا نرى كلمة مرور Google الخاصة بك أبداً.'],
-   ['ما لا نجمعه', 'لا موقع، لا جهات اتصال، لا بيانات دفع، لا إعلانات أو معرّفات إعلانية، ولا أدوات تحليل أو تتبّع.'],
-   ['أين تُحفظ', 'على جهازك، وفي Google Firebase، الخدمة التي تحفظ تقدّمك وتزامنه. قد يحفظها Firebase على خوادم خارج إسرائيل. لتشغيل الخدمة، قد تعالج Google أيضاً تفاصيل تقنية مثل عنوان IP. الدروس التي تُقرأ بصوت عالٍ تستخدم الأصوات المدمجة في جهازك.'],
+   ['ما لا نجمعه', 'لا موقع، لا جهات اتصال، لا بيانات دفع، لا إعلانات أو معرّفات إعلانية، ولا أدوات تحليل أو تتبّع. (فحص reCAPTCHA الموضّح أدناه يُستخدم فقط لمنع البوتات.)'],
+   ['أين تُحفظ', 'على جهازك، وفي Google Firebase، الخدمة التي تحفظ تقدّمك وتزامنه. قد يحفظها Firebase على خوادم خارج إسرائيل. لتشغيل الخدمة، قد تعالج Google أيضاً تفاصيل تقنية مثل عنوان IP. لإبعاد البوتات، يستخدم التطبيق Google reCAPTCHA الذي يتحقق في الخلفية من أنك زائر حقيقي باستخدام معلومات عن جهازك ومتصفحك. الدروس التي تُقرأ بصوت عالٍ تستخدم الأصوات المدمجة في جهازك.'],
    ['من يمكنه رؤيتها', 'أنت فقط. كل حساب يستطيع قراءة وتغيير بياناته فقط. يمكن لفريق IsraFin الوصول إلى قاعدة البيانات لصيانة التطبيق، وGoogle تشغّل الخوادم. لا نشارك معلوماتك مع أي جهة أخرى.'],
    ['الشباب', 'صُمّم IsraFin للشباب، بمن فيهم من هم دون 18 عاماً. يُفضّل استخدام لقب بدلاً من اسمك الكامل. إذا كان عمرك أقل من 18 عاماً، استشر أحد والديك قبل تسجيل الدخول باستخدام Google. يمكن للوالدين مراسلتنا لرؤية بيانات طفلهم أو حذفها.'],
    ['خياراتك', 'يمكنك تغيير اسمك وصورتك الرمزية في أي وقت. خيار "حذف بياناتي" في قسم الحساب يمسح الملف الشخصي من جهازك ومن السحابة. يمكنك أيضاً مراسلتنا لرؤية معلوماتك أو تصحيحها أو حذفها.'],
@@ -6441,6 +6445,12 @@ const Cloud = {
       if(typeof firebase === 'undefined') throw new Error('Firebase SDK did not load (offline?)');
       this._configured = true;
       firebase.initializeApp(FIREBASE_CONFIG);
+      // App Check: proves requests come from the real IsraFin site (reCAPTCHA / Fraud Defense, invisible).
+      // The key only works on israfin.github.io, so it's skipped anywhere else (local testing, files).
+      if(firebase.appCheck && location.hostname === 'israfin.github.io'){
+        try { firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider('6LfyBEEuAAAAAHjDKKVMK3wjihfKl1yk7imXBXQk'), true); }
+        catch(e){ console.warn('[IsraFin Cloud] App Check not started', e); }
+      }
       this._db = firebase.firestore();
       // Enable offline persistence so reads work without network
       this._db.enablePersistence({synchronizeTabs: true}).catch(()=>{});
@@ -6814,7 +6824,7 @@ function renderLogin(){
       <button class="btn-primary" id="startBtn" ${state.userName.trim()===''?'disabled':''}>${t('startBtn')}</button>
       ${renderGoogleLoginBlock()}
     </div>
-    <div class="login-legal">${t('legalAgree',{terms:`<button class="legal-link" data-legal="terms">${t('termsLink')}</button>`, privacy:`<button class="legal-link" data-legal="privacy">${t('privacyLink')}</button>`})}</div>
+    <div class="login-legal">${t('legalAgree',{terms:`<button class="legal-link" data-legal="terms">${t('termsLink')}</button>`, privacy:`<button class="legal-link" data-legal="privacy">${t('privacyLink')}</button>`})}<div class="recaptcha-note">${t('recaptchaNote',{p:'<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">'+t('gPrivacy')+'</a>', t:'<a href="https://policies.google.com/terms" target="_blank" rel="noopener">'+t('gTerms')+'</a>'})}</div></div>
   </div>`;
 }
 
@@ -8955,7 +8965,7 @@ render();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=90').catch(() => {
+    navigator.serviceWorker.register('sw.js?v=91').catch(() => {
       // Registration can fail if not served over https/localhost, or files aren't hosted alongside this one — app still works without it.
     });
   });
