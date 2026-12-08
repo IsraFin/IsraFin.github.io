@@ -488,6 +488,11 @@ a{color:inherit;}
 .grecaptcha-badge{ visibility:hidden !important; } /* replaced by the notice on the login screen */
 .recaptcha-note{ margin-top:6px; font-size:11px; }
 .recaptcha-note a{ color:inherit; }
+.iab-note{ max-width:420px; margin:0 auto 14px; padding:12px 14px; border-radius:14px; background:#FFF4DC; border:1px solid #F2B544; color:#5A3B00; font-size:14px; font-weight:600; line-height:1.5; text-align:center; }
+.iab-note .iab-ios{ margin-top:6px; font-size:13px; }
+.iab-btns{ display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+.iab-btn{ border:0; border-radius:999px; padding:9px 16px; font:inherit; font-weight:800; font-size:14px; background:#0F3D2E; color:#fff; cursor:pointer; }
+.iab-btn.ghost{ background:transparent; color:#5A3B00; border:1.5px solid #C99A2E; }
 .login-note{ max-width:420px; margin:0 auto 12px; padding:10px 14px; border-radius:12px; background:#E7F4EC; color:#1F5F3F; font-size:14px; font-weight:600; text-align:center; }
 .account-delete{ width:100%; margin-top:10px; min-height:40px; background:none; border:none; color:#9B2C1F; font-family:var(--font-body); font-size:13.5px; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .btn-danger{ background:#B23A2B !important; border-color:#B23A2B !important; }
@@ -4019,7 +4024,7 @@ const STR = {
     realLifeToggleLabel:'REAL LIFE', quickLearnLabel:'QUICK LEARN', homeSubRealLife:'Practical money skills for real life in Israel',
     guidedModeLabel:'GUIDED LEARNING', guidedModeDesc:'Learn step by step with quick checks along the way',
     guidedCheck:'Check', guidedContinue:'Continue', guidedCorrectHdr:'Correct!', guidedWrongHdr:'Not quite',
-    gErrProvider:'Google sign-in is switched off for this app. Turn on the Google provider in Firebase → Authentication → Sign-in method.', gErrDomain:'This website isn\'t on the app\'s allowed list. Add it in Firebase → Authentication → Settings → Authorized domains.', gErrNetwork:'No connection to Google. Check your internet and try again.', avatarLabel:'Avatar', gGuestNote:'Signing in as a guest only saves your progress on one device. Sign in with Google to save it on all devices.', gSignIn:'Continue with Google', gWhy:'Sign in to keep your progress on every device.', gSynced:'Synced with Google', gSignOut:'Sign out of Google', gProfiles:'Your profiles', gError:'Google sign-in didn\'t work. Please try again.', gNotEnabled:'Google sign-in isn\'t available yet.', gSyncTitle:'Sync across devices', gOr:'or', privacyLink:'Privacy Policy', termsLink:'Terms of Use', recaptchaNote:'Protected by reCAPTCHA. Google\'s {p} and {t} apply.', gPrivacy:'Privacy Policy', gTerms:'Terms of Service', legalAgree:'By continuing, you agree to the {terms} and {privacy}.', deleteData:'Delete my data', deleteConfirm:'Delete all of {name}\'s progress, badges and settings from this device and the cloud? This can\'t be undone.', deleteConfirmGoogle:'If this profile is also saved on another device, delete it there too.', deleteBtn:'Delete', deleteDone:'Your data was deleted.', deleteOffline:'You need an internet connection to delete your data. Please try again when you\'re online.', deleteFailed:'Something went wrong, so nothing was deleted. Please try again, or email us.', deleteAuthLeft:'Your progress was deleted. To also remove your Google sign-in record, email us.', deleting:'Deleting…', legalClose:'Close',
+    iabNote:'You opened IsraFin inside {app}. To sign in with Google or install the app, open it in your browser.', iabOpen:'Open in browser', iabCopy:'Copy link', iabCopied:'Link copied. Paste it in your browser.', iabIos:'Tap ⋯ at the top, then "Open in browser".', iabGoogle:'Google sign-in doesn\'t work inside {app}. Open IsraFin in your browser to sign in. Your progress as a guest stays saved on this device.', iabThisApp:'this app', gErrProvider:'Google sign-in is switched off for this app. Turn on the Google provider in Firebase → Authentication → Sign-in method.', gErrDomain:'This website isn\'t on the app\'s allowed list. Add it in Firebase → Authentication → Settings → Authorized domains.', gErrNetwork:'No connection to Google. Check your internet and try again.', avatarLabel:'Avatar', gGuestNote:'Signing in as a guest only saves your progress on one device. Sign in with Google to save it on all devices.', gSignIn:'Continue with Google', gWhy:'Sign in to keep your progress on every device.', gSynced:'Synced with Google', gSignOut:'Sign out of Google', gProfiles:'Your profiles', gError:'Google sign-in didn\'t work. Please try again.', gNotEnabled:'Google sign-in isn\'t available yet.', gSyncTitle:'Sync across devices', gOr:'or', privacyLink:'Privacy Policy', termsLink:'Terms of Use', recaptchaNote:'Protected by reCAPTCHA. Google\'s {p} and {t} apply.', gPrivacy:'Privacy Policy', gTerms:'Terms of Service', legalAgree:'By continuing, you agree to the {terms} and {privacy}.', deleteData:'Delete my data', deleteConfirm:'Delete all of {name}\'s progress, badges and settings from this device and the cloud? This can\'t be undone.', deleteConfirmGoogle:'If this profile is also saved on another device, delete it there too.', deleteBtn:'Delete', deleteDone:'Your data was deleted.', deleteOffline:'You need an internet connection to delete your data. Please try again when you\'re online.', deleteFailed:'Something went wrong, so nothing was deleted. Please try again, or email us.', deleteAuthLeft:'Your progress was deleted. To also remove your Google sign-in record, email us.', deleting:'Deleting…', legalClose:'Close',
     resumeLabel:'Continue where you left off', resumeStep:'Step {n} of {total}', resumeBtn:'Continue', resumeLater:'Not now', resumeClose:'Close',
     guidedConceptBadge:'Learn', guidedQuestionBadge:'Quick Check',
     guidedCompleteTitle:'Lesson Complete!', guidedCompleteSub:'You\'ve learned {topic}',
@@ -4121,7 +4126,7 @@ const STR = {
     realLifeToggleLabel:'חיים אמיתיים', quickLearnLabel:'למידה מהירה', homeSubRealLife:'מיומנויות כסף מעשיות לחיים האמיתיים בישראל',
     guidedModeLabel:'למידה מודרכת', guidedModeDesc:'למדו שלב-אחר-שלב עם בדיקות קצרות בדרך',
     guidedCheck:'בדיקה', guidedContinue:'המשך', guidedCorrectHdr:'נכון!', guidedWrongHdr:'לא ממש',
-    gErrProvider:'ההתחברות עם Google כבויה באפליקציה הזו. צריך להפעיל את ספק Google ב-Firebase ← Authentication ← Sign-in method.', gErrDomain:'האתר הזה לא ברשימת האתרים המורשים. צריך להוסיף אותו ב-Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'אין חיבור ל-Google. בדקו את האינטרנט ונסו שוב.', avatarLabel:'דמות', gGuestNote:'כניסה כאורח שומרת את ההתקדמות רק במכשיר אחד. התחברו עם Google כדי לשמור אותה בכל המכשירים.', gSignIn:'המשך עם Google', gWhy:'התחברו כדי לשמור את ההתקדמות בכל מכשיר.', gSynced:'מסונכרן עם Google', gSignOut:'התנתקות מ-Google', gProfiles:'הפרופילים שלכם', gError:'ההתחברות עם Google לא הצליחה. נסו שוב.', gNotEnabled:'ההתחברות עם Google עדיין לא זמינה.', gSyncTitle:'סנכרון בין מכשירים', gOr:'או', privacyLink:'מדיניות פרטיות', termsLink:'תנאי שימוש', recaptchaNote:'האתר מוגן על ידי reCAPTCHA, ו{p} ו{t} של Google חלים עליו.', gPrivacy:'מדיניות הפרטיות', gTerms:'תנאי השימוש', legalAgree:'בהמשך, אתם מסכימים ל{terms} ול{privacy}.', deleteData:'מחיקת הנתונים שלי', deleteConfirm:'למחוק את כל ההתקדמות, התגים וההגדרות של {name} מהמכשיר הזה ומהענן? אי אפשר לבטל את זה.', deleteConfirmGoogle:'אם הפרופיל הזה שמור גם במכשיר אחר, מחקו אותו גם שם.', deleteBtn:'מחיקה', deleteDone:'הנתונים שלכם נמחקו.', deleteOffline:'צריך חיבור לאינטרנט כדי למחוק את הנתונים. נסו שוב כשתהיו מחוברים.', deleteFailed:'משהו השתבש, ולכן שום דבר לא נמחק. נסו שוב, או שלחו לנו אימייל.', deleteAuthLeft:'ההתקדמות שלכם נמחקה. כדי למחוק גם את רשומת ההתחברות עם Google, שלחו לנו אימייל.', deleting:'מוחקים…', legalClose:'סגירה',
+    iabNote:'פתחתם את IsraFin מתוך {app}. כדי להתחבר עם Google או להתקין את האפליקציה, פתחו אותה בדפדפן.', iabOpen:'פתיחה בדפדפן', iabCopy:'העתקת הקישור', iabCopied:'הקישור הועתק. הדביקו אותו בדפדפן.', iabIos:'לחצו על ⋯ למעלה, ואז על "פתיחה בדפדפן".', iabGoogle:'התחברות עם Google לא עובדת בתוך {app}. פתחו את IsraFin בדפדפן כדי להתחבר. ההתקדמות שלכם כאורחים נשמרת במכשיר הזה.', iabThisApp:'האפליקציה הזאת', gErrProvider:'ההתחברות עם Google כבויה באפליקציה הזו. צריך להפעיל את ספק Google ב-Firebase ← Authentication ← Sign-in method.', gErrDomain:'האתר הזה לא ברשימת האתרים המורשים. צריך להוסיף אותו ב-Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'אין חיבור ל-Google. בדקו את האינטרנט ונסו שוב.', avatarLabel:'דמות', gGuestNote:'כניסה כאורח שומרת את ההתקדמות רק במכשיר אחד. התחברו עם Google כדי לשמור אותה בכל המכשירים.', gSignIn:'המשך עם Google', gWhy:'התחברו כדי לשמור את ההתקדמות בכל מכשיר.', gSynced:'מסונכרן עם Google', gSignOut:'התנתקות מ-Google', gProfiles:'הפרופילים שלכם', gError:'ההתחברות עם Google לא הצליחה. נסו שוב.', gNotEnabled:'ההתחברות עם Google עדיין לא זמינה.', gSyncTitle:'סנכרון בין מכשירים', gOr:'או', privacyLink:'מדיניות פרטיות', termsLink:'תנאי שימוש', recaptchaNote:'האתר מוגן על ידי reCAPTCHA, ו{p} ו{t} של Google חלים עליו.', gPrivacy:'מדיניות הפרטיות', gTerms:'תנאי השימוש', legalAgree:'בהמשך, אתם מסכימים ל{terms} ול{privacy}.', deleteData:'מחיקת הנתונים שלי', deleteConfirm:'למחוק את כל ההתקדמות, התגים וההגדרות של {name} מהמכשיר הזה ומהענן? אי אפשר לבטל את זה.', deleteConfirmGoogle:'אם הפרופיל הזה שמור גם במכשיר אחר, מחקו אותו גם שם.', deleteBtn:'מחיקה', deleteDone:'הנתונים שלכם נמחקו.', deleteOffline:'צריך חיבור לאינטרנט כדי למחוק את הנתונים. נסו שוב כשתהיו מחוברים.', deleteFailed:'משהו השתבש, ולכן שום דבר לא נמחק. נסו שוב, או שלחו לנו אימייל.', deleteAuthLeft:'ההתקדמות שלכם נמחקה. כדי למחוק גם את רשומת ההתחברות עם Google, שלחו לנו אימייל.', deleting:'מוחקים…', legalClose:'סגירה',
     resumeLabel:'ממשיכים מאיפה שעצרתם', resumeStep:'שלב {n} מתוך {total}', resumeBtn:'המשך', resumeLater:'לא עכשיו', resumeClose:'סגירה',
     guidedConceptBadge:'ללמוד', guidedQuestionBadge:'בדיקה מהירה',
     guidedCompleteTitle:'השיעור הושלם!', guidedCompleteSub:'למדתם על {topic}',
@@ -4223,7 +4228,7 @@ const STR = {
     realLifeToggleLabel:'الحياة الواقعية', quickLearnLabel:'تعلّم سريع', homeSubRealLife:'مهارات مالية عملية للحياة الواقعية في إسرائيل',
     guidedModeLabel:'تعلّم موجّه', guidedModeDesc:'تعلّم خطوة بخطوة مع فحوصات سريعة أثناء الطريق',
     guidedCheck:'تحقق', guidedContinue:'متابعة', guidedCorrectHdr:'صحيح!', guidedWrongHdr:'ليس تماماً',
-    gErrProvider:'تسجيل الدخول باستخدام Google متوقف في هذا التطبيق. يجب تفعيل مزوّد Google في Firebase ← Authentication ← Sign-in method.', gErrDomain:'هذا الموقع ليس في قائمة المواقع المسموح بها. يجب إضافته في Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'لا يوجد اتصال بـ Google. تحقّق من الإنترنت وحاول مرة أخرى.', avatarLabel:'الصورة الرمزية', gGuestNote:'الدخول كضيف يحفظ تقدّمك على جهاز واحد فقط. سجّل الدخول باستخدام Google لحفظه على جميع الأجهزة.', gSignIn:'المتابعة باستخدام Google', gWhy:'سجّل الدخول للاحتفاظ بتقدّمك على كل جهاز.', gSynced:'متزامن مع Google', gSignOut:'تسجيل الخروج من Google', gProfiles:'ملفاتك الشخصية', gError:'لم ينجح تسجيل الدخول باستخدام Google. حاول مرة أخرى.', gNotEnabled:'تسجيل الدخول باستخدام Google غير متاح بعد.', gSyncTitle:'المزامنة بين الأجهزة', gOr:'أو', privacyLink:'سياسة الخصوصية', termsLink:'شروط الاستخدام', recaptchaNote:'يحمي reCAPTCHA هذا الموقع، و{p} و{t} لدى Google سارية عليه.', gPrivacy:'سياسة الخصوصية', gTerms:'شروط الخدمة', legalAgree:'بالمتابعة، أنت توافق على {terms} و{privacy}.', deleteData:'حذف بياناتي', deleteConfirm:'هل تريد حذف كل تقدّم {name} وشاراته وإعداداته من هذا الجهاز ومن السحابة؟ لا يمكن التراجع عن ذلك.', deleteConfirmGoogle:'إذا كان هذا الملف الشخصي محفوظاً على جهاز آخر أيضاً، احذفه هناك أيضاً.', deleteBtn:'حذف', deleteDone:'تم حذف بياناتك.', deleteOffline:'تحتاج إلى اتصال بالإنترنت لحذف بياناتك. حاول مرة أخرى عندما تكون متصلاً.', deleteFailed:'حدث خطأ، لذلك لم يُحذف أي شيء. حاول مرة أخرى، أو راسلنا.', deleteAuthLeft:'تم حذف تقدّمك. لحذف سجل تسجيل الدخول باستخدام Google أيضاً، راسلنا.', deleting:'جارٍ الحذف…', legalClose:'إغلاق',
+    iabNote:'فتحت IsraFin من داخل {app}. لتسجيل الدخول باستخدام Google أو تثبيت التطبيق، افتحه في المتصفح.', iabOpen:'الفتح في المتصفح', iabCopy:'نسخ الرابط', iabCopied:'تم نسخ الرابط. الصقه في المتصفح.', iabIos:'اضغط على ⋯ في الأعلى، ثم "الفتح في المتصفح".', iabGoogle:'تسجيل الدخول باستخدام Google لا يعمل داخل {app}. افتح IsraFin في المتصفح لتسجيل الدخول. تقدّمك كضيف يبقى محفوظاً على هذا الجهاز.', iabThisApp:'هذا التطبيق', gErrProvider:'تسجيل الدخول باستخدام Google متوقف في هذا التطبيق. يجب تفعيل مزوّد Google في Firebase ← Authentication ← Sign-in method.', gErrDomain:'هذا الموقع ليس في قائمة المواقع المسموح بها. يجب إضافته في Firebase ← Authentication ← Settings ← Authorized domains.', gErrNetwork:'لا يوجد اتصال بـ Google. تحقّق من الإنترنت وحاول مرة أخرى.', avatarLabel:'الصورة الرمزية', gGuestNote:'الدخول كضيف يحفظ تقدّمك على جهاز واحد فقط. سجّل الدخول باستخدام Google لحفظه على جميع الأجهزة.', gSignIn:'المتابعة باستخدام Google', gWhy:'سجّل الدخول للاحتفاظ بتقدّمك على كل جهاز.', gSynced:'متزامن مع Google', gSignOut:'تسجيل الخروج من Google', gProfiles:'ملفاتك الشخصية', gError:'لم ينجح تسجيل الدخول باستخدام Google. حاول مرة أخرى.', gNotEnabled:'تسجيل الدخول باستخدام Google غير متاح بعد.', gSyncTitle:'المزامنة بين الأجهزة', gOr:'أو', privacyLink:'سياسة الخصوصية', termsLink:'شروط الاستخدام', recaptchaNote:'يحمي reCAPTCHA هذا الموقع، و{p} و{t} لدى Google سارية عليه.', gPrivacy:'سياسة الخصوصية', gTerms:'شروط الخدمة', legalAgree:'بالمتابعة، أنت توافق على {terms} و{privacy}.', deleteData:'حذف بياناتي', deleteConfirm:'هل تريد حذف كل تقدّم {name} وشاراته وإعداداته من هذا الجهاز ومن السحابة؟ لا يمكن التراجع عن ذلك.', deleteConfirmGoogle:'إذا كان هذا الملف الشخصي محفوظاً على جهاز آخر أيضاً، احذفه هناك أيضاً.', deleteBtn:'حذف', deleteDone:'تم حذف بياناتك.', deleteOffline:'تحتاج إلى اتصال بالإنترنت لحذف بياناتك. حاول مرة أخرى عندما تكون متصلاً.', deleteFailed:'حدث خطأ، لذلك لم يُحذف أي شيء. حاول مرة أخرى، أو راسلنا.', deleteAuthLeft:'تم حذف تقدّمك. لحذف سجل تسجيل الدخول باستخدام Google أيضاً، راسلنا.', deleting:'جارٍ الحذف…', legalClose:'إغلاق',
     resumeLabel:'تابع من حيث توقفت', resumeStep:'الخطوة {n} من {total}', resumeBtn:'متابعة', resumeLater:'ليس الآن', resumeClose:'إغلاق',
     guidedConceptBadge:'تعلّم', guidedQuestionBadge:'فحص سريع',
     guidedCompleteTitle:'اكتمل الدرس!', guidedCompleteSub:'تعلّمت عن {topic}',
@@ -6020,6 +6025,40 @@ function goto(screen, extra){
   if(screen === 'home') checkGoalComplete();
 }
 
+// ===== In-app browsers (Instagram, TikTok, Facebook…) =====
+// Google blocks sign-in inside these, and they can't install the app, so we point people to their real browser.
+const IN_APP = (() => {
+  const ua = navigator.userAgent || '';
+  const names = [['Instagram',/Instagram/i],['TikTok',/musical_ly|Bytedance|TikTok/i],['Facebook',/FBAN|FBAV|FB_IAB/i],['Snapchat',/Snapchat/i],['Threads',/Barcelona/i],['LINE',/\bLine\//]];
+  for(const [n, re] of names) if(re.test(ua)) return { name:n, android:/Android/i.test(ua) };
+  return null;
+})();
+function iabText(key){ return t(key, { app: IN_APP ? IN_APP.name : t('iabThisApp') }); }
+function iabOpenExternal(){
+  const url = location.href.split('#')[0];
+  if(IN_APP && IN_APP.android){
+    // Android: an intent link hands the page to the phone's browser.
+    location.href = 'intent://' + url.replace(/^https?:\/\//,'') + '#Intent;scheme=https;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  } else { iabCopyLink(); }
+}
+function iabCopyLink(){
+  const url = location.href.split('#')[0];
+  const done = () => showToast(t('iabCopied') + (IN_APP && !IN_APP.android ? ' ' + t('iabIos') : ''), '🔗');
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, () => { iabCopyFallback(url); done(); }); return; }
+  } catch(e){}
+  iabCopyFallback(url); done();
+}
+function iabCopyFallback(url){
+  try { const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } catch(e){}
+}
+function iabBanner(){
+  if(!IN_APP) return '';
+  return `<div class="iab-note" role="note"><div>${escapeHtml(iabText('iabNote'))}</div>
+    ${IN_APP.android ? '' : `<div class="iab-ios">${escapeHtml(t('iabIos'))}</div>`}
+    <div class="iab-btns"><button class="iab-btn" id="iabOpenBtn">${escapeHtml(IN_APP.android ? t('iabOpen') : t('iabCopy'))}</button>${IN_APP.android ? `<button class="iab-btn ghost" id="iabCopyBtn">${escapeHtml(t('iabCopy'))}</button>` : ''}</div></div>`;
+}
+
 function showConfirm(message, action, opts){
   state.confirmModal = Object.assign({ message, action }, opts||{});
   render();
@@ -6613,6 +6652,7 @@ const Cloud = {
   // another device's progress, switch to it and merge this device's profiles into it.
   async googleSignIn(){
     if(!this._configured) throw { code: 'not-configured' };
+    if(IN_APP){ showConfirm(iabText('iabGoogle'), iabOpenExternal, { okLabel: IN_APP.android ? t('iabOpen') : t('iabCopy') }); throw { code: 'auth/user-cancelled' }; }
     await this.whenReady(4000);
     const auth = firebase.auth();
     const provider = new firebase.auth.GoogleAuthProvider();
@@ -6815,6 +6855,7 @@ function renderLogin(){
     <div class="login-hero">${sprite}</div>
     <div class="login-title">${t('appName')}</div>
     <div class="login-tag">${t('tagline')}</div>
+    ${iabBanner()}
     ${state.loginNote ? `<div class="login-note" role="status">${state.loginNote}</div>` : ''}
     <div class="login-card">
       <label class="field-label">${t('nameLabel')}</label>
@@ -8509,6 +8550,8 @@ async function deleteMyData(switching){
 }
 function bindGoogleEvents(){
   // Google sign-in / sign-out
+  const iabO = document.getElementById('iabOpenBtn'); if(iabO) iabO.addEventListener('click', iabOpenExternal);
+  const iabC = document.getElementById('iabCopyBtn'); if(iabC) iabC.addEventListener('click', iabCopyLink);
   const googleBtn = document.getElementById('googleBtn');
   if(googleBtn) googleBtn.addEventListener('click', async ()=>{
     googleBtn.disabled = true;
@@ -8965,7 +9008,7 @@ render();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=92').catch(() => {
+    navigator.serviceWorker.register('sw.js?v=93').catch(() => {
       // Registration can fail if not served over https/localhost, or files aren't hosted alongside this one — app still works without it.
     });
   });
