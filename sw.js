@@ -1,4 +1,4 @@
-const CACHE_NAME = 'israfin-v93';
+const CACHE_NAME = 'israfin-v94';
 const CORE_ASSETS = [
   './index.html',
   './manifest.json',

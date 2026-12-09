@@ -4673,7 +4673,7 @@ const DUEL_BOTS = {
 };
 
 // ===== Course Duels =====================================================================
-// Finish every lesson in a course to unlock three opponents (easy → hard). Each match is 7 rounds:
+// Finish every lesson in a course (or pass its exam) to unlock three opponents (easy → hard). Each match is 7 rounds:
 // two of the opponent's own questions, up to two fresh maths questions, the rest from the course's
 // quizzes. Beating an opponent unlocks the next one and earns XP the first time.
 const DUEL_ROUNDS = 7, DUEL_SECONDS = 20, DUEL_MATH_SECONDS = 30, DUEL_BASE = 100, DUEL_SPEED = 50;
@@ -4681,7 +4681,7 @@ const DUEL_XP = { 1: 30, 2: 50, 3: 80 }, DUEL_REMATCH_XP = 10;
 const duelSecsFor = q => q.gen ? DUEL_MATH_SECONDS : DUEL_SECONDS;
 
 const DUEL_T = {
-  en:{ cardTitle:'Course Duel', cardLocked:'Finish all {n} lessons to unlock three opponents.', cardProgress:'{done}/{n} lessons done',
+  en:{ cardTitle:'Course Duel', cardLocked:'Finish all {n} lessons, or pass the course exam ({pct}%+), to unlock three opponents.', cardProgress:'{done}/{n} lessons done',
     cardOpen:'Three opponents, three levels. {beaten}/3 beaten.', cardBtn:'Choose an opponent', cardChamp:'👑 Every opponent beaten',
     ladderSub:'{rounds} rounds · {secs}s each ({msecs}s for maths) · the last round counts double', pointsNote:'A right answer scores 100 points, plus up to 50 for speed.',
     lv1:'Easy', lv2:'Medium', lv3:'Hard', beaten:'Beaten', lockedBy:'Beat {name} to unlock', duel:'Duel', rematch:'Rematch', you:'You',
@@ -4691,7 +4691,7 @@ const DUEL_T = {
     unlocked:'🔓 {name} unlocked', champ:'👑 You beat every opponent in {course}', xp:'+{xp} XP',
     statYou:'You right', statBot:'Them right', statAvg:'Your average time', challengeNext:'Challenge {name}', backOpp:'Back to opponents',
     review:'Worth another look', leaveConfirm:'Leave this duel? The match won\'t count.', go:'Go!', quickMaths:'Quick maths', sectionReview:'Section review', timeLeft:'Time left', sec:'s' },
-  he:{ cardTitle:'דו-קרב קורס', cardLocked:'סיימו את כל {n} השיעורים כדי לפתוח שלושה יריבים.', cardProgress:'{done}/{n} שיעורים הושלמו',
+  he:{ cardTitle:'דו-קרב קורס', cardLocked:'סיימו את כל {n} השיעורים, או עברו את מבחן הקורס ({pct}% ומעלה), כדי לפתוח שלושה יריבים.', cardProgress:'{done}/{n} שיעורים הושלמו',
     cardOpen:'שלושה יריבים, שלוש רמות. {beaten}/3 נוצחו.', cardBtn:'בחרו יריב', cardChamp:'👑 ניצחתם את כל היריבים',
     ladderSub:'{rounds} סיבובים · {secs} שניות לכל אחד ({msecs} לחשבון) · הסיבוב האחרון שווה כפול', pointsNote:'תשובה נכונה שווה 100 נקודות, ועוד עד 50 על מהירות.',
     lv1:'קל', lv2:'בינוני', lv3:'קשה', beaten:'נוצח', lockedBy:'נצחו את {name} כדי לפתוח', duel:'לדו-קרב', rematch:'משחק חוזר', you:'אתם',
@@ -4701,7 +4701,7 @@ const DUEL_T = {
     unlocked:'🔓 {name} נפתח/ה', champ:'👑 ניצחתם את כל היריבים ב{course}', xp:'+{xp} XP',
     statYou:'אתם צדקתם', statBot:'הם צדקו', statAvg:'זמן ממוצע שלכם', challengeNext:'לאתגר את {name}', backOpp:'חזרה ליריבים',
     review:'שווה עוד מבט', leaveConfirm:'לצאת מהדו-קרב? המשחק לא ייחשב.', go:'צאו!', quickMaths:'חשבון מהיר', sectionReview:'חזרה על הפרק', timeLeft:'זמן שנותר', sec:' שנ\'' },
-  ar:{ cardTitle:'مبارزة الدورة', cardLocked:'أنهِ كل الدروس ({n}) لفتح ثلاثة منافسين.', cardProgress:'{done}/{n} دروس مكتملة',
+  ar:{ cardTitle:'مبارزة الدورة', cardLocked:'أنهِ كل الدروس ({n})، أو اجتز امتحان الدورة ({pct}% أو أكثر)، لفتح ثلاثة منافسين.', cardProgress:'{done}/{n} دروس مكتملة',
     cardOpen:'ثلاثة منافسين، ثلاثة مستويات. {beaten}/3 هُزموا.', cardBtn:'اختر منافساً', cardChamp:'👑 هزمت كل المنافسين',
     ladderSub:'{rounds} جولات · {secs} ثانية لكل جولة ({msecs} للحساب) · الجولة الأخيرة بنقاط مضاعفة', pointsNote:'الإجابة الصحيحة تساوي 100 نقطة، وحتى 50 إضافية للسرعة.',
     lv1:'سهل', lv2:'متوسط', lv3:'صعب', beaten:'هُزم', lockedBy:'اهزم {name} لفتحه', duel:'نازِل', rematch:'مباراة أخرى', you:'أنت',
@@ -4855,7 +4855,8 @@ const DUEL_GEN = {
 // ---------- Saved progress: state.duels[catId] = { b:[beaten bot ids], w:wins }
 const duelInfo = catId => ((state.duels || {})[catId]) || { b:[], w:0 };
 const duelBots = catId => DUEL_BOTS[catId] || [];
-const duelUnlockedCourse = cat => catDoneCount(cat) >= catTopicIds(cat).length;
+// A course's duels open when all its lessons are done, OR its exam is passed (65%+).
+const duelUnlockedCourse = cat => catDoneCount(cat) >= catTopicIds(cat).length || ((state.examBest || {})[cat.id] || 0) >= EXAM_PASS_PCT;
 const duelBotOpen = (catId, bot) => bot.level === 1 || duelInfo(catId).b.includes(duelBots(catId)[bot.level-2].id);
 // Which questions this device has already shown (so matches don't repeat until the pool runs out)
 const duelSeenKey = k => 'israfin2:duelSeen:' + profileKeyFor(state.userName) + ':' + k;
@@ -4993,7 +4994,7 @@ function renderDuelCard(cat){
       <div class="duel-card-faces">${open ? faces : '<span class="duel-card-face" aria-hidden="true">🔒</span>'}</div>
       <div class="duel-card-text">
         <div class="duel-card-title">⚔️ ${dt('cardTitle')}</div>
-        <div class="duel-card-sub">${open ? (champ ? dt('cardChamp') : dt('cardOpen', { beaten:beatenN })) : dt('cardLocked', { n:total })}</div>
+        <div class="duel-card-sub">${open ? (champ ? dt('cardChamp') : dt('cardOpen', { beaten:beatenN })) : dt('cardLocked', { n:total, pct:EXAM_PASS_PCT })}</div>
         ${open ? '' : `<div class="duel-card-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${dt('cardProgress',{done,n:total})}"><span style="width:${Math.round(done/total*100)}%"></span></div><div class="duel-card-prog">${dt('cardProgress', { done, n:total })}</div>`}
       </div>
     </div>
@@ -9008,7 +9009,7 @@ render();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=93').catch(() => {
+    navigator.serviceWorker.register('sw.js?v=94').catch(() => {
       // Registration can fail if not served over https/localhost, or files aren't hosted alongside this one — app still works without it.
     });
   });
