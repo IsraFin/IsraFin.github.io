@@ -71,6 +71,14 @@ a{color:inherit;}
 .topbar-actions{display:flex; align-items:center; gap:8px;}
 .brand-avatar{ width:34px; height:34px; border-radius:50%; padding:0; border:2px solid var(--gold); background:var(--paper); cursor:pointer; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .av-img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; }
+.av-svg{ display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; line-height:0; }
+.av-svg svg{ width:100%; height:100%; display:block; }
+.av-pick .av-svg{ width:52px; height:52px; margin:auto; }
+.avatar-opt .av-svg{ width:100%; height:100%; }
+.avatar-opt{ padding:0; overflow:hidden; }
+.avatar-opt.selected{ box-shadow:0 0 0 2px var(--emerald); }
+.account-avatar .av-svg{ position:absolute; inset:0; }
+.account-avatar{ overflow:visible; }
 .brand-avatar .av-emoji{ font-size:19px; line-height:1; }
 .icon-btn{
   width:38px; height:38px; border-radius:50%;
@@ -6068,6 +6076,103 @@ function hideConfirm(){
   state.confirmModal = null;
   render();
 }
+const AV_SVG = {
+'🦉': `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_owl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F8A5E"/><stop offset="1" stop-color="#0F3D2E"/></linearGradient><clipPath id="k_owl"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#k_owl)">
+<circle cx="60" cy="60" r="60" fill="url(#g_owl)"/>
+<path d="M30 40 L38 18 L48 34 Z M90 40 L82 18 L72 34 Z" fill="#6B4528"/>
+<ellipse cx="60" cy="70" rx="34" ry="38" fill="#8A5A3B"/>
+<ellipse cx="60" cy="88" rx="20" ry="18" fill="#C99A6B"/>
+<path d="M48 82 q4 4 8 0 M56 92 q4 4 8 0 M64 82 q4 4 8 0" stroke="#8A5A3B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="45" cy="56" r="15" fill="#F3DEB8"/><circle cx="75" cy="56" r="15" fill="#F3DEB8"/>
+<circle cx="45" cy="56" r="9.5" fill="#F2B544"/><circle cx="75" cy="56" r="9.5" fill="#F2B544"/>
+<circle cx="45" cy="56" r="5.5" fill="#13261E"/><circle cx="75" cy="56" r="5.5" fill="#13261E"/>
+<circle cx="47" cy="54" r="1.8" fill="#fff"/><circle cx="77" cy="54" r="1.8" fill="#fff"/>
+<path d="M55 64 L65 64 L60 73 Z" fill="#E8863A"/>
+<path d="M30 44 q15 -8 26 4 M90 44 q-15 -8 -26 4" stroke="#6B4528" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</g></svg>`,
+'🐿️': `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_sq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDEBDA"/><stop offset="1" stop-color="#8FCDAE"/></linearGradient><clipPath id="k_sq"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#k_sq)">
+<circle cx="60" cy="60" r="60" fill="url(#g_sq)"/>
+<path d="M74 120 C118 108 124 60 102 34 C90 22 70 28 78 46 C86 62 96 84 66 108 Z" fill="#B8642B"/>
+<path d="M88 42 C98 58 102 80 86 100" stroke="#D88A4A" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M30 50 L24 22 L48 40 Z M80 50 L84 22 L62 40 Z" fill="#9E5323"/>
+<path d="M32 44 L29 30 L42 40 Z M78 44 L80 30 L68 40 Z" fill="#F2C9A0"/>
+<path d="M14 120 C18 96 34 88 54 88 C74 88 90 96 94 120 Z" fill="#C9743A"/>
+<path d="M36 120 C38 104 46 98 54 98 C62 98 70 104 72 120 Z" fill="#F6E0C2"/>
+<ellipse cx="54" cy="66" rx="30" ry="28" fill="#C9743A"/>
+<ellipse cx="40" cy="76" rx="11" ry="9" fill="#F6E0C2"/><ellipse cx="68" cy="76" rx="11" ry="9" fill="#F6E0C2"/>
+<circle cx="43" cy="61" r="5.4" fill="#13261E"/><circle cx="65" cy="61" r="5.4" fill="#13261E"/>
+<circle cx="44.8" cy="59.2" r="1.8" fill="#fff"/><circle cx="66.8" cy="59.2" r="1.8" fill="#fff"/>
+<ellipse cx="54" cy="72" rx="4.4" ry="3.2" fill="#4A2A16"/>
+<path d="M50 78 q4 4 8 0" stroke="#4A2A16" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<rect x="51" y="79" width="6" height="5" rx="1.2" fill="#fff"/>
+</g></svg>`,
+'🦊': `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_fox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F4E78"/><stop offset="1" stop-color="#1B2C47"/></linearGradient><clipPath id="k_fox"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#k_fox)">
+<circle cx="60" cy="60" r="60" fill="url(#g_fox)"/>
+<path d="M26 24 L50 44 L30 60 Z M94 24 L70 44 L90 60 Z" fill="#E8762B"/>
+<path d="M30 32 L44 45 L33 54 Z M90 32 L76 45 L87 54 Z" fill="#3A2416"/>
+<path d="M60 98 L24 58 C24 40 40 34 60 34 C80 34 96 40 96 58 Z" fill="#F08A35"/>
+<path d="M60 98 L30 64 C40 66 50 70 56 78 L60 84 L64 78 C70 70 80 66 90 64 Z" fill="#FFF4E6"/>
+<path d="M46 56 q5 -4 10 0 M64 56 q5 -4 10 0" stroke="#13261E" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<path d="M55 90 L65 90 L60 97 Z" fill="#13261E"/>
+<path d="M40 44 q20 -8 40 0" stroke="#F9B06A" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+</g></svg>`,
+'🐢': `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_tu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD3F0"/><stop offset="1" stop-color="#3C9BC9"/></linearGradient><clipPath id="k_tu"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#k_tu)">
+<circle cx="60" cy="60" r="60" fill="url(#g_tu)"/>
+<path d="M50 78 L50 60 L70 60 L70 78 Z" fill="#8CBF5F"/>
+<path d="M6 120 C8 88 30 72 60 72 C90 72 112 88 114 120 Z" fill="#6E4A2A"/>
+<path d="M14 120 C16 94 34 80 60 80 C86 80 104 94 106 120 Z" fill="#8A6238"/>
+<path d="M60 84 L76 92 L76 110 L60 118 L44 110 L44 92 Z" fill="#A87C48" stroke="#6E4A2A" stroke-width="3"/>
+<path d="M44 92 L24 98 L20 120 M76 92 L96 98 L100 120 M44 110 L38 120 M76 110 L82 120 M60 84 L60 80" stroke="#6E4A2A" stroke-width="3" fill="none"/>
+<ellipse cx="60" cy="46" rx="22" ry="20" fill="#9CCB6E"/>
+<ellipse cx="60" cy="54" rx="16" ry="10" fill="#B9DC8F"/>
+<circle cx="50" cy="42" r="6" fill="#fff"/><circle cx="70" cy="42" r="6" fill="#fff"/>
+<circle cx="51" cy="43" r="3.4" fill="#13261E"/><circle cx="69" cy="43" r="3.4" fill="#13261E"/>
+<path d="M53 54 q7 5 14 0" stroke="#3F6B2A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="43" cy="51" r="3" fill="#F7A6A0" opacity=".7"/><circle cx="77" cy="51" r="3" fill="#F7A6A0" opacity=".7"/>
+</g></svg>`,
+'🐝': `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_bee" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D9E6"/><stop offset="1" stop-color="#E7A9C4"/></linearGradient><clipPath id="k_bee"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#k_bee)">
+<circle cx="60" cy="60" r="60" fill="url(#g_bee)"/>
+<ellipse cx="34" cy="50" rx="16" ry="22" transform="rotate(-30 34 50)" fill="#fff" opacity=".85"/>
+<ellipse cx="86" cy="50" rx="16" ry="22" transform="rotate(30 86 50)" fill="#fff" opacity=".85"/>
+<path d="M50 30 Q44 16 36 16 M70 30 Q76 16 84 16" stroke="#13261E" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="36" cy="16" r="4" fill="#13261E"/><circle cx="84" cy="16" r="4" fill="#13261E"/>
+<clipPath id="c_bee"><circle cx="60" cy="68" r="34"/></clipPath>
+<circle cx="60" cy="68" r="34" fill="#F6C343"/>
+<g clip-path="url(#c_bee)" fill="#13261E"><rect x="20" y="78" width="80" height="9"/><rect x="20" y="94" width="80" height="9"/></g>
+<circle cx="49" cy="60" r="6" fill="#13261E"/><circle cx="71" cy="60" r="6" fill="#13261E"/>
+<circle cx="51" cy="58" r="2" fill="#fff"/><circle cx="73" cy="58" r="2" fill="#fff"/>
+<path d="M53 70 q7 6 14 0" stroke="#13261E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="42" cy="68" r="3.6" fill="#F08A8A" opacity=".7"/><circle cx="78" cy="68" r="3.6" fill="#F08A8A" opacity=".7"/>
+</g></svg>`,
+'🦅': `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_ea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C873"/><stop offset="1" stop-color="#D9902A"/></linearGradient><clipPath id="k_ea"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#k_ea)">
+<circle cx="60" cy="60" r="60" fill="url(#g_ea)"/>
+<path d="M4 120 C14 88 34 76 60 76 C86 76 106 88 116 120 Z" fill="#5A3A22"/>
+<path d="M30 100 l8 -10 l4 12 M48 96 l6 -10 l4 12 M66 96 l6 -10 l4 12 M84 100 l6 -10 l2 12" stroke="#3F2816" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path d="M60 82 C38 82 32 64 34 50 C36 34 48 24 62 24 C78 24 88 36 88 50 C88 66 80 82 60 82 Z" fill="#FFFFFF"/>
+<path d="M40 46 L56 50 M80 46 L66 50" stroke="#13261E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="50" cy="54" r="4.4" fill="#13261E"/><circle cx="72" cy="54" r="4.4" fill="#13261E"/>
+<circle cx="51.4" cy="52.6" r="1.4" fill="#fff"/><circle cx="73.4" cy="52.6" r="1.4" fill="#fff"/>
+<path d="M54 60 C58 56 70 56 74 62 C76 66 74 74 68 76 C68 70 64 67 58 66 Z" fill="#F2B544"/>
+<path d="M68 76 C70 72 70 68 66 66" stroke="#C98321" stroke-width="2" fill="none"/>
+</g></svg>`
+};
+// Spoken names for the avatars (screen readers, button labels).
+const AV_NAMES = {
+  en:{'🦉':'Owl','🐿️':'Squirrel','🦊':'Fox','🐢':'Turtle','🐝':'Bee','🦅':'Eagle'},
+  he:{'🦉':'ינשוף','🐿️':'סנאי','🦊':'שועל','🐢':'צב','🐝':'דבורה','🦅':'עיט'},
+  ar:{'🦉':'بومة','🐿️':'سنجاب','🦊':'ثعلب','🐢':'سلحفاة','🐝':'نحلة','🦅':'نسر'}
+};
+function avName(a){ return (AV_NAMES[state.lang] || AV_NAMES.en)[a] || a; }
+// Each drawing gets its own gradient/clip ids, so the same avatar can appear several times on one screen.
+let __avSeq = 0;
+function avSvg(a){
+  const svg = AV_SVG[a]; if(!svg) return '';
+  const n = ++__avSeq;
+  return svg.replace(/id="([gk]_\w+)"/g, `id="$1_${n}"`).replace(/url\(#([gk]_\w+)\)/g, `url(#$1_${n})`)
+            .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+}
+// An avatar id drawn as the badge if we have one, else as the emoji itself.
+function avFace(a){ return AV_SVG[a] ? `<span class="av-svg">${avSvg(a)}</span>` : `<span class="av-emoji" aria-hidden="true">${a}</span>`; }
 const AVATAR_OPTIONS = ['🦉','🐿️','🦊','🐢','🐝','🦅'];
 // A saved photo is only ever a small JPEG/PNG data URL made by this app.
 function safeAvatarImg(v){ return (typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : null; }
@@ -6075,11 +6180,11 @@ function safeAvatarImg(v){ return (typeof v === 'string' && /^data:image\/(jpeg|
 function avatarInner(profile){
   const p = profile || state;
   const img = safeAvatarImg(p.avatarImg);
-  return img ? `<img class="av-img" src="${img}" alt="">` : `<span class="av-emoji" aria-hidden="true">${p.avatar || '🙂'}</span>`;
+  return img ? `<img class="av-img" src="${img}" alt="">` : avFace(p.avatar || '🦉');
 }
 function renderAvatarPicker(){
   if(!state.avatarPicker) return '';
-  const grid = AVATAR_OPTIONS.map(a => `<button class="av-pick ${!safeAvatarImg(state.avatarImg) && state.avatar===a ? 'selected':''}" data-pick-avatar="${a}" aria-label="${a}">${a}</button>`).join('');
+  const grid = AVATAR_OPTIONS.map(a => `<button class="av-pick ${!safeAvatarImg(state.avatarImg) && state.avatar===a ? 'selected':''}" data-pick-avatar="${a}" aria-label="${avName(a)}">${avFace(a)}</button>`).join('');
   return `
   <div class="modal-overlay" id="avatarOverlay">
     <div class="modal-card avatar-modal" role="dialog" aria-modal="true" aria-labelledby="avatarTitle">
@@ -6847,8 +6952,7 @@ function renderLogin(){
     <polygon class="lg-head" points="104.5,1.0 91.1,24.6 77.5,3.6" fill="#5CD630"/>
   </svg>`;
   window.__logoPlayed = true; // later redraws (e.g. switching language) show the logo without replaying it
-  const avatars = ['🦉','🐿️','🦊','🐢','🐝','🦅'];
-  const avatarRow = avatars.map(a=>`<button class="avatar-opt ${state.avatar===a?'selected':''}" data-avatar="${a}">${a}</button>`).join('');
+  const avatarRow = AVATAR_OPTIONS.map(a=>`<button class="avatar-opt ${state.avatar===a?'selected':''}" data-avatar="${a}" aria-label="${avName(a)}" aria-pressed="${state.avatar===a}">${avFace(a)}</button>`).join('');
   const miniLangs = LANGS.map(l=>`<button class="mini-lang ${state.lang===l.code?'active':''}" data-lang="${l.code}">${l.native}</button>`).join('');
   return `
   <div class="screen active login-wrap">
@@ -9009,7 +9113,7 @@ render();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=94').catch(() => {
+    navigator.serviceWorker.register('sw.js?v=95').catch(() => {
       // Registration can fail if not served over https/localhost, or files aren't hosted alongside this one — app still works without it.
     });
   });
